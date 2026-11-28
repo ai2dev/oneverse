@@ -1,0 +1,676 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>한절 성경</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<style>
+/* Layout: one full-screen verse per card, swiped vertically like short video.
+   Each book carries its own hue (Old Testament cool, New Testament warm),
+   a huge faint chapter numeral sits behind the verse, chrome stays at the edges. */
+:root {
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --bg: hsl(228 26% 8%);
+  --bg-s: 30%; --bg-l: 8%;
+  --glow-s: 46%; --glow-l: 16%;
+  --fg: hsl(42 22% 93%);
+  --fg-2: hsl(222 10% 70%);
+  --line: hsl(0 0% 100% / .16);
+  --accent-s: 70%; --accent-l: 76%;
+  --chip: hsl(0 0% 100% / .08);
+  --sheet: hsl(228 24% 12%);
+  --scrim: hsl(228 40% 3% / .62);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: hsl(220 32% 97%);
+    --bg-s: 30%; --bg-l: 96%;
+    --glow-s: 55%; --glow-l: 90%;
+    --fg: hsl(228 32% 11%);
+    --fg-2: hsl(225 12% 36%);
+    --line: hsl(228 30% 12% / .18);
+    --accent-s: 62%; --accent-l: 33%;
+    --chip: hsl(228 30% 12% / .06);
+    --sheet: hsl(220 30% 99%);
+    --scrim: hsl(228 40% 10% / .4);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: hsl(220 32% 97%);
+  --bg-s: 30%; --bg-l: 96%;
+  --glow-s: 55%; --glow-l: 90%;
+  --fg: hsl(228 32% 11%);
+  --fg-2: hsl(225 12% 36%);
+  --line: hsl(228 30% 12% / .18);
+  --accent-s: 62%; --accent-l: 33%;
+  --chip: hsl(228 30% 12% / .06);
+  --sheet: hsl(220 30% 99%);
+  --scrim: hsl(228 40% 10% / .4);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: hsl(228 26% 8%);
+  --bg-s: 30%; --bg-l: 8%;
+  --glow-s: 46%; --glow-l: 16%;
+  --fg: hsl(42 22% 93%);
+  --fg-2: hsl(222 10% 70%);
+  --line: hsl(0 0% 100% / .16);
+  --accent-s: 70%; --accent-l: 76%;
+  --chip: hsl(0 0% 100% / .08);
+  --sheet: hsl(228 24% 12%);
+  --scrim: hsl(228 40% 3% / .62);
+  color-scheme: dark;
+}
+
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible { outline: 2px solid hsl(var(--h, 220) var(--accent-s) var(--accent-l)); outline-offset: 2px; border-radius: 10px; }
+
+.app {
+  --h: 220;
+  position: fixed; inset: 0; overflow: hidden;
+  background: var(--bg);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+
+/* ---- verse cards ---- */
+.slide {
+  position: absolute; inset: 0; overflow: hidden; will-change: transform;
+  display: flex; flex-direction: column;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 84px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 168px);
+  padding-left: max(26px, env(safe-area-inset-left, 0px));
+  padding-right: max(26px, env(safe-area-inset-right, 0px));
+  background:
+    radial-gradient(130% 62% at 50% 0%, hsl(var(--h) var(--glow-s) var(--glow-l)), transparent 72%),
+    hsl(var(--h) var(--bg-s) var(--bg-l));
+}
+.numeral {
+  position: absolute; right: -.05em; top: 12%;
+  font: 600 min(78vw, 360px)/1 var(--serif);
+  color: hsl(var(--h) var(--accent-s) var(--accent-l) / .075);
+  font-variant-numeric: tabular-nums; letter-spacing: -.04em;
+  pointer-events: none;
+}
+.label { position: relative; display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 14px; color: var(--fg-2); letter-spacing: .02em; }
+.vn {
+  min-width: 2.2em; padding: 3px 10px; text-align: center; border-radius: 999px;
+  font-weight: 700; font-variant-numeric: tabular-nums;
+  color: hsl(var(--h) var(--accent-s) var(--accent-l));
+  border: 1px solid hsl(var(--h) var(--accent-s) var(--accent-l) / .5);
+}
+.vwrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; overflow: hidden; }
+.verse {
+  margin: 0; width: 100%;
+  font-family: var(--serif); font-weight: 400; line-height: 1.66;
+  word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty;
+}
+.slide.is-empty .verse { color: var(--fg-2); font-size: 18px; }
+
+/* ---- fixed chrome ---- */
+.top {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 4;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+  padding-bottom: 8px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.ref-btn {
+  min-width: 0; max-width: calc(100% - 64px);
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  background: var(--chip); border: 1px solid var(--line);
+  font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.ref-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ref-btn svg { flex: none; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); }
+svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.foot {
+  position: absolute; left: 0; right: 0; z-index: 4;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+  padding-left: max(26px, env(safe-area-inset-left, 0px));
+  padding-right: max(26px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 8px; font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums;
+}
+.foot-row { display: flex; justify-content: space-between; gap: 12px; }
+.bar { height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: hsl(var(--h) var(--accent-s) var(--accent-l)); transition: width .3s ease; }
+
+.dock {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  padding-top: 6px;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+.dk { min-height: 60px; display: grid; place-items: center; align-content: center; gap: 4px; font-size: 12px; color: var(--fg-2); border-radius: 14px; }
+.dk:active { background: var(--chip); }
+.dk[aria-pressed="true"] { color: hsl(var(--h) var(--accent-s) var(--accent-l)); }
+.dk[aria-pressed="true"] .heart { fill: currentColor; }
+.dk .ko { font: 700 20px/22px var(--serif); color: var(--fg); }
+
+.hint {
+  position: absolute; left: 50%; z-index: 3; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 138px);
+  padding: 8px 16px; border-radius: 999px; font-size: 13px; white-space: nowrap;
+  background: var(--chip); border: 1px solid var(--line); color: var(--fg-2);
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -8px); } }
+
+.toast {
+  position: absolute; left: 50%; z-index: 9; top: calc(env(safe-area-inset-top, 0px) + 76px);
+  transform: translate(-50%, -6px); opacity: 0; pointer-events: none;
+  padding: 9px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap;
+  background: var(--fg); color: var(--bg); transition: opacity .2s, transform .2s;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- picker sheet ---- */
+.scrim { position: fixed; inset: 0; z-index: 20; background: var(--scrim); opacity: 0; transition: opacity .2s; }
+.scrim.on { opacity: 1; }
+.sheet {
+  position: fixed; z-index: 21; left: 0; right: 0; bottom: 0; margin: 0 auto;
+  width: 100%; max-width: 620px; height: min(82%, 680px);
+  display: flex; flex-direction: column;
+  background: var(--sheet); border: 1px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0;
+  transform: translateY(102%); transition: transform .28s cubic-bezier(.22,.8,.24,1);
+  color: var(--fg); touch-action: pan-y;
+}
+.sheet.on { transform: none; }
+.sh-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px max(14px, env(safe-area-inset-right, 0px)) 8px max(14px, env(safe-area-inset-left, 0px));
+}
+.tabs { display: flex; gap: 6px; }
+.tab { min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--fg-2); }
+.tab[aria-selected="true"] { background: var(--chip); color: var(--fg); border: 1px solid var(--line); }
+.sh-title { font-size: 16px; font-weight: 700; padding-left: 6px; display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.sh-body {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px max(14px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(14px, env(safe-area-inset-left, 0px));
+}
+.grp { margin: 14px 4px 8px; font-size: 12px; letter-spacing: .08em; color: var(--fg-2); }
+.grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.grid.ch { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
+.cell {
+  min-height: 46px; padding: 0 8px; border-radius: 12px; font-size: 14px; text-align: center;
+  background: var(--chip); border: 1px solid var(--line); font-variant-numeric: tabular-nums;
+}
+.cell.cur { border-color: hsl(var(--h, 220) var(--accent-s) var(--accent-l)); color: hsl(var(--h, 220) var(--accent-s) var(--accent-l)); font-weight: 700; }
+.saved { display: grid; gap: 8px; }
+.sv { display: grid; grid-template-columns: 1fr 44px; gap: 6px; align-items: stretch; }
+.sv-go { text-align: left; padding: 12px 14px; border-radius: 14px; background: var(--chip); border: 1px solid var(--line); min-width: 0; }
+.sv-ref { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--fg-2); }
+.sv-tx { font-family: var(--serif); font-size: 15px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+.sv-rm { border-radius: 14px; display: grid; place-items: center; color: var(--fg-2); }
+.empty { margin: 28px 8px; text-align: center; color: var(--fg-2); font-size: 15px; line-height: 1.7; }
+.err { position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; gap: 14px; text-align: center; padding: 24px; background: var(--bg); }
+.err button { min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hint { animation: none; }
+  .sheet, .scrim, .toast, .bar i { transition: none; }
+}
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <button class="ref-btn" id="refBtn" type="button" aria-haspopup="dialog" aria-label="책과 장 고르기">
+      <span id="refTxt">불러오는 중</span>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <div class="hint" id="hint" hidden>위로 밀어서 다음 절</div>
+
+  <div class="foot" aria-hidden="true">
+    <div class="foot-row"><span id="footL"></span><span id="footR"></span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+
+  <nav class="dock" aria-label="도구">
+    <button class="dk" id="saveBtn" type="button" aria-pressed="false">
+      <svg class="ic heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.6c0 5.5-7.5 10.1-7.5 10.1z"/></svg>
+      <span id="saveLbl">저장</span>
+    </button>
+    <button class="dk" id="copyBtn" type="button">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+      <span>복사</span>
+    </button>
+    <button class="dk" id="sizeBtn" type="button" aria-label="글자 크기 바꾸기">
+      <span class="ko" aria-hidden="true">가</span>
+      <span id="sizeLbl">글자 크기</span>
+    </button>
+    <button class="dk" id="tocBtn" type="button" aria-haspopup="dialog">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11A3 3 0 0 1 19 7.5V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>
+      <span>목차</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="sr" id="live" aria-live="polite"></div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="목차" hidden>
+  <div class="sh-head" id="shHead"></div>
+  <div class="sh-body" id="shBody"></div>
+</section>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const root = document.documentElement;
+  const app = $('#app');
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = reduce ? 0 : 300;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const SCALES = [0.86, 1, 1.14, 1.3, 1.5];
+
+  let books = [];
+  const cache = new Map();
+  let cur = { b: 0, i: 0 };
+  let S = [];
+  let H = app.clientHeight, dy = 0, busy = false, lockUntil = 0;
+  let scaleIdx = LS.get('bible.size', 1);
+  if (!(scaleIdx >= 0 && scaleIdx < SCALES.length)) scaleIdx = 1;
+  let saved = LS.get('bible.saved', []);
+  if (!Array.isArray(saved)) saved = [];
+
+  /* ---------- data ---------- */
+  function load(b) {
+    if (!cache.has(b)) {
+      const p = fetch('data/' + books[b].en + '.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(rows => { books[b].rows = rows; return rows; });
+      p.catch(() => cache.delete(b));
+      cache.set(b, p);
+    }
+    return cache.get(b);
+  }
+  const hueOf = b => b < 39 ? 205 + b * 2.3 : 18 + (b - 39) * 2.2;
+  function chapterAt(b, i) {
+    const ch = books[b].ch; let lo = 0, hi = ch.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ch[m][1] <= i) lo = m; else hi = m - 1; }
+    const start = ch[lo][1], end = lo + 1 < ch.length ? ch[lo + 1][1] : books[b].n;
+    return { c: ch[lo][0], start, end };
+  }
+  function neighbor(c, d) {
+    if (d > 0) {
+      if (c.i + 1 < books[c.b].n) return { b: c.b, i: c.i + 1 };
+      return c.b + 1 < books.length ? { b: c.b + 1, i: 0 } : null;
+    }
+    if (c.i > 0) return { b: c.b, i: c.i - 1 };
+    return c.b > 0 ? { b: c.b - 1, i: books[c.b - 1].n - 1 } : null;
+  }
+  const rowOf = c => c && books[c.b].rows ? books[c.b].rows[c.i] : null;
+  const key = c => c ? books[c.b].en + ':' + c.i : '';
+
+  /* ---------- slides ---------- */
+  function makeSlide() {
+    const el = document.createElement('section');
+    el.className = 'slide';
+    el.innerHTML = '<div class="numeral" aria-hidden="true"></div>' +
+      '<p class="label"><span class="vn"></span><span class="bk"></span></p>' +
+      '<div class="vwrap"><p class="verse"></p></div>';
+    app.insertBefore(el, app.firstChild);
+    return el;
+  }
+  function baseSize(len) { return len < 30 ? 42 : len < 60 ? 37 : len < 100 ? 32 : len < 150 ? 28 : len < 220 ? 25 : 22; }
+  function fit(el) {
+    const v = $('.verse', el), w = $('.vwrap', el);
+    let s = Math.round(baseSize(v.textContent.length) * SCALES[scaleIdx]), n = 0;
+    v.style.fontSize = s + 'px';
+    while (v.offsetHeight > w.clientHeight + 1 && s > 13 && n < 50) { s--; v.style.fontSize = s + 'px'; n++; }
+  }
+  function render(el, c) {
+    el._k = key(c);
+    el.classList.remove('is-empty');
+    if (!c) {
+      el.classList.add('is-empty');
+      $('.vn', el).textContent = '';
+      $('.bk', el).textContent = '';
+      $('.numeral', el).textContent = '';
+      $('.verse', el).textContent = '';
+      return;
+    }
+    el.style.setProperty('--h', hueOf(c.b).toFixed(0));
+    const bk = books[c.b], ch = chapterAt(c.b, c.i), row = rowOf(c);
+    $('.bk', el).textContent = bk.name + ' ' + ch.c + '장';
+    $('.numeral', el).textContent = ch.c;
+    if (row) {
+      $('.vn', el).textContent = row[1];
+      $('.verse', el).textContent = row[2];
+      fit(el);
+    } else {
+      $('.vn', el).textContent = '·';
+      $('.verse', el).textContent = '불러오는 중…';
+      const k = el._k;
+      load(c.b).then(() => { if (el._k === k) { render(el, c); if (el === S[1]) chrome(); } }).catch(() => {});
+    }
+  }
+  function place(anim) {
+    S.forEach((el, k) => {
+      el.style.transition = anim && DUR ? 'transform ' + DUR + 'ms cubic-bezier(.22,.8,.24,1)' : 'none';
+      el.style.transform = 'translate3d(0,' + ((k - 1) * H + dy) + 'px,0)';
+    });
+  }
+  function renderAll() {
+    render(S[0], neighbor(cur, -1)); render(S[1], cur); render(S[2], neighbor(cur, 1));
+  }
+
+  /* ---------- chrome ---------- */
+  const refTxt = $('#refTxt'), footL = $('#footL'), footR = $('#footR'), barFill = $('#barFill');
+  const saveBtn = $('#saveBtn'), saveLbl = $('#saveLbl'), live = $('#live');
+  const isSaved = c => saved.includes(key(c));
+  function chrome() {
+    const bk = books[cur.b], ch = chapterAt(cur.b, cur.i), row = rowOf(cur);
+    const label = row ? row[1] : '';
+    app.style.setProperty('--h', hueOf(cur.b).toFixed(0));
+    refTxt.textContent = bk.name + ' ' + ch.c + (label ? ':' + label : '장');
+    footL.textContent = bk.name + ' ' + ch.c + '장';
+    const pos = cur.i - ch.start + 1, tot = ch.end - ch.start;
+    footR.textContent = pos + ' / ' + tot;
+    barFill.style.width = (pos / tot * 100).toFixed(1) + '%';
+    const sv = isSaved(cur);
+    saveBtn.setAttribute('aria-pressed', sv ? 'true' : 'false');
+    saveLbl.textContent = sv ? '저장됨' : '저장';
+    if (row) live.textContent = refTxt.textContent + ' ' + row[2];
+    $('#sizeLbl').textContent = '글자 ' + (scaleIdx + 1) + '/' + SCALES.length;
+  }
+  let toastT;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1600);
+  }
+  function persist() {
+    LS.set('bible.pos', { en: books[cur.b].en, i: cur.i });
+    const row = rowOf(cur);
+    if (row) {
+      const n = parseInt(row[1], 10);
+      if (n) { try { history.replaceState(null, '', '#' + books[cur.b].en + '-' + row[0] + '-' + n); } catch (e) {} }
+    }
+  }
+  function prefetch() {
+    if (cur.i >= books[cur.b].n - 8 && cur.b + 1 < books.length) load(cur.b + 1).catch(() => {});
+    if (cur.i < 8 && cur.b > 0) load(cur.b - 1).catch(() => {});
+  }
+  const hint = $('#hint');
+  function afterMove() {
+    chrome(); persist(); prefetch();
+    if (!hint.hidden) { hint.hidden = true; LS.set('bible.seen', 1); }
+  }
+
+  /* ---------- navigation ---------- */
+  async function go(d) {
+    if (busy || sheetOn) return;
+    const t = neighbor(cur, d);
+    if (!t) { bounce(d); toast(d > 0 ? '마지막 절이에요' : '첫 절이에요'); return; }
+    busy = true;
+    dy = -d * H; place(true);
+    await wait(DUR);
+    cur = t;
+    if (d > 0) S.push(S.shift()); else S.unshift(S.pop());
+    dy = 0; place(false);
+    if (d > 0) render(S[2], neighbor(cur, 1)); else render(S[0], neighbor(cur, -1));
+    afterMove();
+    lockUntil = performance.now() + 220;
+    busy = false;
+  }
+  async function bounce(d) {
+    if (busy) return; busy = true;
+    dy = -d * 36; place(true); await wait(DUR ? 130 : 0);
+    dy = 0; place(true); await wait(DUR ? 200 : 0);
+    busy = false;
+  }
+  async function jumpTo(b, i) {
+    try { await load(b); } catch (e) { toast('불러오지 못했어요'); return; }
+    cur = { b, i }; dy = 0; place(false); renderAll(); afterMove();
+  }
+
+  /* gestures */
+  let ps = null;
+  app.addEventListener('pointerdown', e => {
+    if (busy || sheetOn || e.target.closest('button')) return;
+    const t = performance.now();
+    ps = { id: e.pointerId, y: e.clientY, moved: false, ly: e.clientY, lt: t, v: 0 };
+  });
+  app.addEventListener('pointermove', e => {
+    if (!ps || e.pointerId !== ps.id) return;
+    const d = e.clientY - ps.y;
+    if (!ps.moved) { if (Math.abs(d) < 6) return; ps.moved = true; try { app.setPointerCapture(e.pointerId); } catch (x) {} }
+    const now = performance.now(), dt = now - ps.lt;
+    if (dt > 0) ps.v = 0.6 * ps.v + 0.4 * ((e.clientY - ps.ly) / dt);
+    ps.ly = e.clientY; ps.lt = now;
+    const blocked = (d < 0 && !neighbor(cur, 1)) || (d > 0 && !neighbor(cur, -1));
+    dy = blocked ? d * 0.25 : Math.max(-H, Math.min(H, d));
+    place(false);
+  });
+  function endDrag(e) {
+    if (!ps || e.pointerId !== ps.id) return;
+    const p = ps; ps = null;
+    if (!p.moved) return;
+    const thr = Math.min(90, H * 0.14);
+    const dir = (dy < -thr || p.v < -0.45) ? 1 : (dy > thr || p.v > 0.45) ? -1 : 0;
+    if (dir && neighbor(cur, dir)) go(dir);
+    else { dy = 0; place(true); }
+  }
+  app.addEventListener('pointerup', endDrag);
+  app.addEventListener('pointercancel', endDrag);
+
+  let wAcc = 0, wT = 0;
+  app.addEventListener('wheel', e => {
+    e.preventDefault();
+    const now = performance.now();
+    if (busy || sheetOn || now < lockUntil) return;
+    if (now - wT > 180) wAcc = 0;
+    wT = now; wAcc += e.deltaY;
+    if (Math.abs(wAcc) > 40) { const d = wAcc > 0 ? 1 : -1; wAcc = 0; go(d); }
+  }, { passive: false });
+
+  window.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOn) { if (e.key === 'Escape') closeSheet(); return; }
+    if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (['ArrowDown', 'PageDown', ' ', 'j', 'J'].includes(e.key)) { e.preventDefault(); go(1); }
+    else if (['ArrowUp', 'PageUp', 'k', 'K'].includes(e.key)) { e.preventDefault(); go(-1); }
+  });
+
+  /* ---------- tools ---------- */
+  saveBtn.addEventListener('click', () => {
+    const k = key(cur), n = saved.indexOf(k);
+    if (n >= 0) { saved.splice(n, 1); toast('저장을 취소했어요'); }
+    else { saved.unshift(k); toast('저장했어요'); }
+    LS.set('bible.saved', saved); chrome();
+  });
+  $('#copyBtn').addEventListener('click', async () => {
+    const row = rowOf(cur); if (!row) return;
+    const txt = refTxt.textContent + '\n' + row[2];
+    try { await navigator.clipboard.writeText(txt); toast('복사했어요'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;top:0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+      ta.remove(); toast(ok ? '복사했어요' : '복사하지 못했어요');
+    }
+  });
+  $('#sizeBtn').addEventListener('click', () => {
+    scaleIdx = (scaleIdx + 1) % SCALES.length; LS.set('bible.size', scaleIdx);
+    S.forEach(el => { if (el._k) fit(el); }); chrome();
+    toast('글자 크기 ' + (scaleIdx + 1) + '/' + SCALES.length);
+  });
+  function applyTheme(t) { root.setAttribute('data-theme', t); }
+  const savedTheme = LS.get('bible.theme', null);
+  if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+  $('#themeBtn').addEventListener('click', () => {
+    const attr = root.getAttribute('data-theme');
+    const dark = attr ? attr === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+    const next = dark ? 'light' : 'dark';
+    applyTheme(next); LS.set('bible.theme', next);
+  });
+
+  /* ---------- picker sheet ---------- */
+  const sheet = $('#sheet'), scrim = $('#scrim'), shHead = $('#shHead'), shBody = $('#shBody');
+  let sheetOn = false, tab = 'OT', chapterView = -1, lastFocus = null;
+  const X = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function drawSheet() {
+    if (chapterView >= 0) {
+      const bk = books[chapterView];
+      shHead.innerHTML = '<div class="sh-title"><button class="icon-btn" id="shBack" type="button" aria-label="책 목록으로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span></span></div><button class="icon-btn" id="shClose" type="button" aria-label="닫기">' + X + '</button>';
+      $('.sh-title span', shHead).textContent = bk.name;
+      shBody.innerHTML = '<div class="grid ch"></div>';
+      const g = $('.grid', shBody);
+      const here = cur.b === chapterView ? chapterAt(cur.b, cur.i).c : -1;
+      bk.ch.forEach(([c, start]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'cell' + (c === here ? ' cur' : ''); b.textContent = c;
+        b.setAttribute('aria-label', c + '장');
+        b.addEventListener('click', () => { closeSheet(); jumpTo(chapterView, start); });
+        g.appendChild(b);
+      });
+      $('#shBack').addEventListener('click', () => { chapterView = -1; drawSheet(); });
+      $('#shClose').addEventListener('click', closeSheet);
+      return;
+    }
+    const tabs = [['OT', '구약'], ['NT', '신약'], ['SV', '저장 ' + saved.length]];
+    shHead.innerHTML = '<div class="tabs" role="tablist"></div><button class="icon-btn" id="shClose" type="button" aria-label="닫기">' + X + '</button>';
+    const tl = $('.tabs', shHead);
+    tabs.forEach(([k, name]) => {
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'tab'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', tab === k ? 'true' : 'false'); t.textContent = name;
+      t.addEventListener('click', () => { tab = k; drawSheet(); });
+      tl.appendChild(t);
+    });
+    $('#shClose').addEventListener('click', closeSheet);
+    if (tab === 'SV') return drawSaved();
+    shBody.innerHTML = '<div class="grid"></div>';
+    const g = $('.grid', shBody);
+    books.forEach((bk, n) => {
+      if (bk.t !== tab) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cell' + (n === cur.b ? ' cur' : ''); b.textContent = bk.name;
+      b.style.setProperty('--h', hueOf(n).toFixed(0));
+      b.addEventListener('click', () => { chapterView = n; drawSheet(); shBody.scrollTop = 0; });
+      g.appendChild(b);
+    });
+    const c = $('.cur', g); if (c) c.scrollIntoView({ block: 'center' });
+  }
+  async function drawSaved() {
+    shBody.innerHTML = '';
+    if (!saved.length) {
+      shBody.innerHTML = '<p class="empty">저장한 구절이 없어요.<br>마음에 닿는 절에서 하트를 눌러 보세요.</p>';
+      return;
+    }
+    const wrap = document.createElement('div'); wrap.className = 'saved'; shBody.appendChild(wrap);
+    const byEn = new Map(books.map((b, n) => [b.en, n]));
+    for (const k of saved.slice()) {
+      const [en, is] = k.split(':'), b = byEn.get(en), i = +is;
+      if (b == null) continue;
+      try { await load(b); } catch (e) { continue; }
+      if (tab !== 'SV' || chapterView >= 0 || !sheetOn) return;
+      const row = books[b].rows[i]; if (!row) continue;
+      const li = document.createElement('div'); li.className = 'sv';
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'sv-go';
+      const r = document.createElement('div'); r.className = 'sv-ref'; r.textContent = books[b].name + ' ' + row[0] + ':' + row[1];
+      const t = document.createElement('div'); t.className = 'sv-tx'; t.textContent = row[2];
+      go.append(r, t);
+      go.addEventListener('click', () => { closeSheet(); jumpTo(b, i); });
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'sv-rm';
+      rm.setAttribute('aria-label', r.textContent + ' 저장 취소'); rm.innerHTML = X;
+      rm.addEventListener('click', () => {
+        saved = saved.filter(x => x !== k); LS.set('bible.saved', saved); chrome(); drawSheet();
+      });
+      li.append(go, rm); wrap.appendChild(li);
+    }
+  }
+  function openSheet() {
+    if (busy) return;
+    lastFocus = document.activeElement; sheetOn = true;
+    tab = books[cur.b].t; chapterView = -1;
+    scrim.hidden = false; sheet.hidden = false; drawSheet();
+    requestAnimationFrame(() => { scrim.classList.add('on'); sheet.classList.add('on'); });
+    const c = $('#shClose'); if (c) c.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheetOn) return; sheetOn = false;
+    scrim.classList.remove('on'); sheet.classList.remove('on');
+    setTimeout(() => { if (!sheetOn) { scrim.hidden = true; sheet.hidden = true; } }, reduce ? 0 : 280);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $('#refBtn').addEventListener('click', openSheet);
+  $('#tocBtn').addEventListener('click', openSheet);
+  scrim.addEventListener('click', closeSheet);
+
+  /* ---------- start ---------- */
+  function showError(msg) {
+    const d = document.createElement('div'); d.className = 'err';
+    d.innerHTML = '<p></p><button type="button">다시 시도</button>';
+    $('p', d).textContent = msg;
+    $('button', d).addEventListener('click', () => location.reload());
+    app.appendChild(d);
+  }
+  function findVerse(b, c, v) {
+    const rows = books[b].rows;
+    return rows.findIndex(r => {
+      if (r[0] !== c) return false;
+      const m = /^(\d+)(?:-(\d+))?$/.exec(r[1]); if (!m) return false;
+      const lo = +m[1], hi = m[2] ? +m[2] : lo; return v >= lo && v <= hi;
+    });
+  }
+  async function start() {
+    try {
+      books = await (await fetch('data/index.json')).json();
+    } catch (e) { showError('성경 데이터를 불러오지 못했어요.'); return; }
+    let b = 0, i = 0, fromHash = false;
+    const m = /^#([1-3]?[A-Za-z]{2,3})-(\d+)-(\d+)$/.exec(location.hash);
+    if (m) {
+      const n = books.findIndex(x => x.en.toLowerCase() === m[1].toLowerCase());
+      if (n >= 0) {
+        try { await load(n); const k = findVerse(n, +m[2], +m[3]); if (k >= 0) { b = n; i = k; fromHash = true; } } catch (e) {}
+      }
+    }
+    if (!fromHash) {
+      const p = LS.get('bible.pos', null);
+      if (p) { const n = books.findIndex(x => x.en === p.en); if (n >= 0 && p.i >= 0 && p.i < books[n].n) { b = n; i = p.i; } }
+    }
+    try { await load(b); } catch (e) { showError('성경 데이터를 불러오지 못했어요.'); return; }
+    cur = { b, i };
+    S = [makeSlide(), makeSlide(), makeSlide()];
+    H = app.clientHeight; place(false); renderAll(); chrome(); prefetch();
+    if (!LS.get('bible.seen', 0)) hint.hidden = false;
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { S.forEach(el => { if (el._k) fit(el); }); });
+  }
+  window.addEventListener('resize', () => {
+    H = app.clientHeight; if (S.length) { place(false); S.forEach(el => { if (el._k) fit(el); }); }
+  });
+  window.addEventListener('hashchange', async () => {
+    const m = /^#([1-3]?[A-Za-z]{2,3})-(\d+)-(\d+)$/.exec(location.hash); if (!m || !books.length) return;
+    const n = books.findIndex(x => x.en.toLowerCase() === m[1].toLowerCase()); if (n < 0) return;
+    try { await load(n); } catch (e) { return; }
+    const k = findVerse(n, +m[2], +m[3]);
+    if (k >= 0 && !(n === cur.b && k === cur.i)) jumpTo(n, k);
+  });
+  start();
+})();
+</script>
+
+</body></html>
