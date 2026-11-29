@@ -131,7 +131,7 @@ button:focus-visible { outline: 2px solid hsl(var(--h, 220) var(--accent-s) var(
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .ref-btn {
-  min-width: 0; max-width: calc(100% - 64px);
+  min-width: 0; max-width: calc(100% - 112px);
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 44px; padding: 0 16px; border-radius: 999px;
   background: var(--chip); border: 1px solid var(--line);
@@ -155,7 +155,7 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
 
 .dock {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
   padding-top: 6px;
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
   padding-left: max(12px, env(safe-area-inset-left, 0px));
@@ -202,7 +202,7 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
   padding: 12px max(14px, env(safe-area-inset-right, 0px)) 8px max(14px, env(safe-area-inset-left, 0px));
 }
 .tabs { display: flex; gap: 6px; }
-.tab { min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--fg-2); }
+.tab { min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--fg-2); }
 .tab[aria-selected="true"] { background: var(--chip); color: var(--fg); border: 1px solid var(--line); }
 .sh-title { font-size: 16px; font-weight: 700; padding-left: 6px; display: flex; align-items: center; gap: 8px; min-height: 40px; }
 .sh-body {
@@ -227,11 +227,58 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
 .err { position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; gap: 14px; text-align: center; padding: 24px; background: var(--bg); }
 .err button { min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); }
 
+/* ---- memo ---- */
+.mk {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: auto;
+  min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  color: hsl(var(--h) var(--accent-s) var(--accent-l));
+  border: 1px solid hsl(var(--h) var(--accent-s) var(--accent-l) / .5);
+  background: hsl(var(--h) var(--accent-s) var(--accent-l) / .1);
+}
+.mk svg.ic { width: 15px; height: 15px; }
+.sheet.memo { height: auto; max-height: min(82%, 560px); }
+.m-verse { margin: 4px 4px 12px; font: 15px/1.6 var(--serif); color: var(--fg-2); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.m-ta {
+  display: block; width: 100%; box-sizing: border-box; min-height: 150px; resize: none;
+  padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--chip); color: var(--fg); font: 17px/1.6 var(--sans); user-select: text; -webkit-user-select: text;
+}
+.m-ta:focus-visible { outline: 2px solid hsl(var(--h, 220) var(--accent-s) var(--accent-l)); outline-offset: 1px; }
+.m-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.m-st { font-size: 13px; color: var(--fg-2); }
+.m-del { min-height: 40px; padding: 0 14px; border-radius: 12px; font-size: 14px; color: var(--fg-2); border: 1px solid var(--line); }
+.m-tools { display: flex; gap: 8px; margin: 4px 0 12px; }
+.m-tools .cell { padding: 0 16px; }
+.m-help { margin: 6px 4px 12px; font-size: 14px; line-height: 1.6; color: var(--fg-2); }
+.m-tx { font-size: 16px; line-height: 1.55; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.m-list { display: grid; gap: 8px; }
+.m-list .sv-go { width: 100%; }
+
+/* ---- search ---- */
+.top-r { display: flex; gap: 8px; flex: none; }
+.sheet.search { height: min(92%, 780px); }
+.s-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); }
+.s-box:focus-within { outline: 2px solid hsl(var(--h, 220) var(--accent-s) var(--accent-l)); outline-offset: 1px; }
+.s-box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: 16px var(--sans); height: 42px; outline: none; -webkit-appearance: none; appearance: none; user-select: text; -webkit-user-select: text; }
+.s-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.s-chips { display: flex; gap: 6px; padding: 0 2px 8px; }
+.s-chips .tab { border: 1px solid transparent; }
+.s-chips .tab[aria-pressed="true"] { background: var(--chip); color: var(--fg); border-color: var(--line); font-weight: 700; }
+.s-sum { margin: 4px 4px 10px; font-size: 13px; color: var(--fg-2); }
+.s-list { display: grid; gap: 8px; }
+.s-list .sv-go { width: 100%; }
+.s-tx { font-family: var(--serif); font-size: 15.5px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.s-list .m-tx { font-family: var(--sans); }
+.s-tx mark, .m-tx mark { background: hsl(var(--h, 220) var(--accent-s) var(--accent-l) / .28); color: inherit; border-radius: 3px; padding: 0 1px; }
+.s-more { min-height: 46px; width: 100%; margin-top: 10px; border-radius: 14px; background: var(--chip); border: 1px solid var(--line); font-size: 15px; }
+.s-jump { border-color: hsl(var(--h, 220) var(--accent-s) var(--accent-l) / .6); }
+
 @media (prefers-reduced-motion: reduce) {
   .hint { animation: none; }
   .sheet, .scrim, .toast, .bar i { transition: none; }
 }
 </style>
+
 <style>html{-webkit-text-size-adjust:100%}body{margin:0;font-size:14px}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -241,9 +288,14 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
       <span id="refTxt">불러오는 중</span>
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 9l6 6 6-6"/></svg>
     </button>
+    <div class="top-r">
+    <button class="icon-btn" id="searchBtn" type="button" aria-haspopup="dialog" aria-label="검색">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
     </button>
+    </div>
   </header>
 
   <div class="hint" id="hint" hidden>위로 밀어서 다음 절</div>
@@ -257,6 +309,10 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
     <button class="dk" id="saveBtn" type="button" aria-pressed="false">
       <svg class="ic heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.6c0 5.5-7.5 10.1-7.5 10.1z"/></svg>
       <span id="saveLbl">저장</span>
+    </button>
+    <button class="dk" id="memoBtn" type="button" aria-pressed="false" aria-haspopup="dialog">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>
+      <span id="memoLbl">메모</span>
     </button>
     <button class="dk" id="copyBtn" type="button">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
@@ -305,6 +361,18 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
   if (!(scaleIdx >= 0 && scaleIdx < SCALES.length)) scaleIdx = 1;
   let saved = LS.get('bible.saved', []);
   if (!Array.isArray(saved)) saved = [];
+  let memos = LS.get('bible.memos', {});
+  if (!memos || typeof memos !== 'object' || Array.isArray(memos)) memos = {};
+  const memoKeyOf = c => { const r = rowOf(c); return r ? books[c.b].en + ':' + r[0] + ':' + r[1] : ''; };
+  const markOf = (el, c) => { $('.mk', el).hidden = !memos[memoKeyOf(c)]; };
+  const fmtDate = u => u ? new Date(u).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+  async function copyText(txt) {
+    try { await navigator.clipboard.writeText(txt); return true; } catch (e) {}
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+    ta.remove(); return ok;
+  }
 
   /* ---------- data ---------- */
   function load(b) {
@@ -340,9 +408,10 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
     const el = document.createElement('section');
     el.className = 'slide';
     el.innerHTML = '<div class="numeral" aria-hidden="true"></div>' +
-      '<p class="label"><span class="vn"></span><span class="bk"></span></p>' +
+      '<p class="label"><span class="vn"></span><span class="bk"></span><button class="mk" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>메모</button></p>' +
       '<div class="vwrap"><p class="verse"></p></div>';
     $('.vwrap', el).addEventListener('scroll', () => edges(el), { passive: true });
+    $('.mk', el).addEventListener('click', () => openSheet('memo'));
     app.insertBefore(el, app.firstChild);
     return el;
   }
@@ -361,6 +430,7 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
   function render(el, c) {
     el._k = key(c);
     el.classList.remove('is-empty');
+    $('.mk', el).hidden = true;
     if (!c) {
       el.classList.add('is-empty');
       $('.vn', el).textContent = '';
@@ -377,6 +447,7 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
       $('.vn', el).textContent = row[1];
       $('.verse', el).textContent = row[2];
       fit(el);
+      markOf(el, c);
     } else {
       $('.vn', el).textContent = '·';
       $('.verse', el).textContent = '불러오는 중…';
@@ -410,6 +481,10 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
     const sv = isSaved(cur);
     saveBtn.setAttribute('aria-pressed', sv ? 'true' : 'false');
     saveLbl.textContent = sv ? '저장됨' : '저장';
+    const hasMemo = !!memos[memoKeyOf(cur)];
+    $('#memoBtn').setAttribute('aria-pressed', hasMemo ? 'true' : 'false');
+    $('#memoLbl').textContent = hasMemo ? '메모 보기' : '메모';
+    if (S[1]) markOf(S[1], cur);
     if (row) live.textContent = refTxt.textContent + ' ' + row[2];
     $('#sizeLbl').textContent = '글자 ' + (scaleIdx + 1) + '/' + SCALES.length;
   }
@@ -474,26 +549,30 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
   app.addEventListener('pointermove', e => {
     if (!ps || e.pointerId !== ps.id) return;
     const d = e.clientY - ps.y;
-    if (!ps.moved) { if (Math.abs(d) < 6) return; ps.moved = true; try { app.setPointerCapture(e.pointerId); } catch (x) {} }
+    if (!ps.moved) {
+      if (Math.abs(d) < 6) return;
+      ps.moved = true; try { app.setPointerCapture(e.pointerId); } catch (x) {}
+      /* decide once per gesture: scroll a long verse, or swipe to another verse */
+      ps.scroll = ps.max > 0 && (d < 0 ? ps.s0 < ps.max - 1 : ps.s0 > 1);
+      ps.y = e.clientY; ps.ly = e.clientY; ps.lt = performance.now(); ps.v = 0;
+      if (ps.scroll) return;
+      return;
+    }
+    if (ps.scroll) { ps.w.scrollTop = ps.s0 - (e.clientY - ps.y); return; }
+    const d2 = e.clientY - ps.y;
     const now = performance.now(), dt = now - ps.lt;
     if (dt > 0) ps.v = 0.6 * ps.v + 0.4 * ((e.clientY - ps.ly) / dt);
     ps.ly = e.clientY; ps.lt = now;
-    let eff = d;
-    if (ps.max) {
-      const want = ps.s0 - d, got = Math.max(0, Math.min(ps.max, want));
-      ps.w.scrollTop = got;
-      eff = got - want;
-    }
-    const blocked = (eff < 0 && !neighbor(cur, 1)) || (eff > 0 && !neighbor(cur, -1));
-    dy = eff === 0 ? 0 : blocked ? eff * 0.25 : Math.max(-H, Math.min(H, eff));
+    const blocked = (d2 < 0 && !neighbor(cur, 1)) || (d2 > 0 && !neighbor(cur, -1));
+    dy = blocked ? d2 * 0.25 : Math.max(-H, Math.min(H, d2));
     place(false);
   });
   function endDrag(e) {
     if (!ps || e.pointerId !== ps.id) return;
     const p = ps; ps = null;
-    if (!p.moved) return;
+    if (!p.moved || p.scroll) return;
     const thr = Math.min(90, H * 0.14);
-    const dir = (dy < -thr || (dy < -8 && p.v < -0.45)) ? 1 : (dy > thr || (dy > 8 && p.v > 0.45)) ? -1 : 0;
+    const dir = (dy < -thr || p.v < -0.45) ? 1 : (dy > thr || p.v > 0.45) ? -1 : 0;
     if (dir && neighbor(cur, dir)) go(dir);
     else { dy = 0; place(true); }
   }
@@ -519,6 +598,7 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
   window.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (sheetOn) { if (e.key === 'Escape') closeSheet(); return; }
+    if (e.key === '/') { e.preventDefault(); openSheet('search'); return; }
     if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
     const kw = S[1] && $('.vwrap', S[1]), kmax = kw ? kw.scrollHeight - kw.clientHeight : 0;
     const step = dir => {
@@ -565,10 +645,12 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
 
   /* ---------- picker sheet ---------- */
   const sheet = $('#sheet'), scrim = $('#scrim'), shHead = $('#shHead'), shBody = $('#shBody');
-  let sheetOn = false, tab = 'OT', chapterView = -1, lastFocus = null;
+  let sheetOn = false, sheetMode = 'toc', tab = 'OT', chapterView = -1, lastFocus = null, memoT = null, memoCtx = '';
   const X = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   function drawSheet() {
+    if (sheetMode === 'memo') return drawMemo();
+    if (sheetMode === 'search') return drawSearch();
     if (chapterView >= 0) {
       const bk = books[chapterView];
       shHead.innerHTML = '<div class="sh-title"><button class="icon-btn" id="shBack" type="button" aria-label="책 목록으로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span></span></div><button class="icon-btn" id="shClose" type="button" aria-label="닫기">' + X + '</button>';
@@ -587,7 +669,7 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
       $('#shClose').addEventListener('click', closeSheet);
       return;
     }
-    const tabs = [['OT', '구약'], ['NT', '신약'], ['SV', '저장 ' + saved.length]];
+    const tabs = [['OT', '구약'], ['NT', '신약'], ['SV', '저장 ' + saved.length], ['MM', '메모 ' + Object.keys(memos).length]];
     shHead.innerHTML = '<div class="tabs" role="tablist"></div><button class="icon-btn" id="shClose" type="button" aria-label="닫기">' + X + '</button>';
     const tl = $('.tabs', shHead);
     tabs.forEach(([k, name]) => {
@@ -599,6 +681,7 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
     });
     $('#shClose').addEventListener('click', closeSheet);
     if (tab === 'SV') return drawSaved();
+    if (tab === 'MM') return drawMemos();
     shBody.innerHTML = '<div class="grid"></div>';
     const g = $('.grid', shBody);
     books.forEach((bk, n) => {
@@ -639,22 +722,262 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
       li.append(go, rm); wrap.appendChild(li);
     }
   }
-  function openSheet() {
-    if (busy) return;
+  function openSheet(mode) {
+    if (busy || sheetOn) return;
+    const memo = mode === 'memo';
+    if (memo && !rowOf(cur)) return;
     lastFocus = document.activeElement; sheetOn = true;
+    const srch = mode === 'search';
+    sheetMode = memo ? 'memo' : srch ? 'search' : 'toc';
+    sheet.classList.toggle('memo', memo); sheet.classList.toggle('search', srch);
     tab = books[cur.b].t; chapterView = -1;
     scrim.hidden = false; sheet.hidden = false; drawSheet();
     requestAnimationFrame(() => { scrim.classList.add('on'); sheet.classList.add('on'); });
-    const c = $('#shClose'); if (c) c.focus({ preventScroll: true });
+    const c = memo ? $('#memoTa') : srch ? $('#sq') : $('#shClose'); if (c) c.focus({ preventScroll: true });
   }
   function closeSheet() {
-    if (!sheetOn) return; sheetOn = false;
+    if (!sheetOn) return;
+    if (sheetMode === 'memo') flushMemo();
+    sheetOn = false;
     scrim.classList.remove('on'); sheet.classList.remove('on');
-    setTimeout(() => { if (!sheetOn) { scrim.hidden = true; sheet.hidden = true; } }, reduce ? 0 : 280);
+    setTimeout(() => { if (!sheetOn) { scrim.hidden = true; sheet.hidden = true; sheet.classList.remove('memo', 'search'); sheet.style.bottom = ''; sheet.style.maxHeight = ''; } }, reduce ? 0 : 280);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    chrome();
+  }
+  /* memo editor */
+  function flushMemo() {
+    clearTimeout(memoT); memoT = null;
+    const ta = $('#memoTa'); if (!ta || !memoCtx) return;
+    const old = memos[memoCtx];
+    if (!ta.value.trim()) { if (old) { delete memos[memoCtx]; LS.set('bible.memos', memos); } return; }
+    if (old && old.t === ta.value) return;
+    memos[memoCtx] = { t: ta.value, u: Date.now() };
+    LS.set('bible.memos', memos);
+  }
+  function drawMemo() {
+    const row = rowOf(cur), k = memoKeyOf(cur); memoCtx = k;
+    shHead.innerHTML = '<div class="sh-title"></div><button class="icon-btn" id="shClose" type="button" aria-label="닫기">' + X + '</button>';
+    $('.sh-title', shHead).textContent = '메모 · ' + books[cur.b].name + ' ' + row[0] + ':' + row[1];
+    shBody.innerHTML = '<p class="m-verse"></p><textarea id="memoTa" class="m-ta" rows="6" maxlength="5000" placeholder="이 절에 대한 생각을 적어 보세요" aria-label="메모"></textarea>' +
+      '<div class="m-row"><span id="memoSt" class="m-st"></span><button type="button" id="memoDel" class="m-del">삭제</button></div>';
+    $('.m-verse', shBody).textContent = row[2];
+    const ta = $('#memoTa'), st = $('#memoSt'), del = $('#memoDel');
+    ta.value = memos[k] ? memos[k].t : '';
+    st.textContent = memos[k] ? '저장됨 · ' + fmtDate(memos[k].u) : '입력하면 자동으로 저장돼요';
+    del.hidden = !memos[k];
+    ta.addEventListener('input', () => {
+      st.textContent = '저장 중…'; del.hidden = false; del.textContent = '삭제'; del._arm = false;
+      clearTimeout(memoT);
+      memoT = setTimeout(() => { flushMemo(); st.textContent = ta.value.trim() ? '저장됨' : '비어 있으면 저장하지 않아요'; del.hidden = !ta.value.trim(); }, 500);
+    });
+    del.addEventListener('click', () => {
+      if (!del._arm) { del._arm = true; del.textContent = '한 번 더 누르면 삭제'; return; }
+      ta.value = ''; flushMemo(); closeSheet(); toast('메모를 삭제했어요');
+    });
+    $('#shClose').addEventListener('click', closeSheet);
+  }
+  function importMemos(txt) {
+    let o; try { o = JSON.parse(txt); } catch (e) { return -1; }
+    const src = o && o.memos && typeof o.memos === 'object' && !Array.isArray(o.memos) ? o.memos : null;
+    if (!src) return -1;
+    let n = 0;
+    for (const [k, v] of Object.entries(src)) {
+      if (!/^[1-3]?[A-Za-z]{2,3}:\d+:[\d-]+$/.test(k) || !v || typeof v.t !== 'string' || !v.t.trim()) continue;
+      const u = Number(v.u) || 0, old = memos[k];
+      if (!old || (old.u || 0) < u) { memos[k] = { t: v.t.slice(0, 5000), u }; n++; }
+    }
+    LS.set('bible.memos', memos); return n;
+  }
+  function drawMemos() {
+    shBody.innerHTML = '';
+    const tools = document.createElement('div'); tools.className = 'm-tools';
+    tools.innerHTML = '<button type="button" class="cell" id="mmCopy">백업 복사</button><button type="button" class="cell" id="mmRestore">복원</button>';
+    shBody.appendChild(tools);
+    $('#mmCopy').addEventListener('click', async () => {
+      if (!Object.keys(memos).length) { toast('복사할 메모가 없어요'); return; }
+      toast((await copyText(JSON.stringify({ v: 1, memos }))) ? '백업을 복사했어요' : '복사하지 못했어요');
+    });
+    $('#mmRestore').addEventListener('click', () => {
+      shBody.innerHTML = '<p class="m-help">복사해 둔 백업을 붙여넣으세요. 같은 절에 메모가 있으면 더 최근에 쓴 쪽이 남아요.</p>' +
+        '<textarea id="restoreTa" class="m-ta" rows="8" aria-label="백업 붙여넣기"></textarea>' +
+        '<div class="m-row"><button type="button" class="cell" id="rsCancel">취소</button><button type="button" class="cell" id="rsGo">가져오기</button></div>';
+      $('#rsCancel').addEventListener('click', drawSheet);
+      $('#rsGo').addEventListener('click', () => {
+        const n = importMemos($('#restoreTa').value.trim());
+        if (n < 0) { toast('백업 형식이 맞지 않아요'); return; }
+        toast(n + '개를 가져왔어요'); drawSheet(); chrome();
+      });
+    });
+    const keys = Object.keys(memos).sort((a, b) => (memos[b].u || 0) - (memos[a].u || 0));
+    if (!keys.length) {
+      const p = document.createElement('p'); p.className = 'empty';
+      p.innerHTML = '메모가 없어요.<br>읽다가 아래의 메모 버튼으로 적어 보세요.';
+      shBody.appendChild(p); return;
+    }
+    const byEn = new Map(books.map((b, n) => [b.en, n]));
+    const wrap = document.createElement('div'); wrap.className = 'm-list'; shBody.appendChild(wrap);
+    for (const k of keys) {
+      const [en, ch, vl] = k.split(':'), b = byEn.get(en); if (b == null) continue;
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'sv-go';
+      const r = document.createElement('div'); r.className = 'sv-ref';
+      r.textContent = books[b].name + ' ' + ch + ':' + vl + ' · ' + fmtDate(memos[k].u);
+      const t = document.createElement('div'); t.className = 'm-tx'; t.textContent = memos[k].t;
+      go.append(r, t);
+      go.addEventListener('click', async () => {
+        try { await load(b); } catch (e) { toast('불러오지 못했어요'); return; }
+        const i = books[b].rows.findIndex(x => String(x[0]) === ch && x[1] === vl);
+        closeSheet(); if (i >= 0) jumpTo(b, i);
+      });
+      wrap.appendChild(go);
+    }
+  }
+  /* ---------- search ---------- */
+  let sScope = 'all', sQ = '', sLimit = 50, sSeq = 0, sT = null, allLoaded = false;
+  const GLASS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  async function loadAllBooks(onProg) {
+    if (allLoaded) return;
+    let done = 0;
+    for (let k = 0; k < books.length; k += 6) {
+      await Promise.all(books.slice(k, k + 6).map((_, j) => load(k + j).then(() => { done++; })));
+      if (onProg) onProg(done);
+    }
+    allLoaded = true;
+  }
+  function parseRef(q) {
+    const m = /^([가-힣]+)\s*(\d+)\s*(?:[:：.]|장)?\s*(?:(\d+)\s*절?)?$/.exec(q.trim());
+    if (!m) return null;
+    let b = books.findIndex(x => x.name === m[1] || x.ko === m[1]);
+    if (b < 0 && m[1].length >= 2) { const c = books.map((x, n) => x.name.startsWith(m[1]) ? n : -1).filter(n => n >= 0); if (c.length === 1) b = c[0]; }
+    if (b < 0) return null;
+    const ch = +m[2]; if (!books[b].ch.some(x => x[0] === ch)) return null;
+    return { b, c: ch, v: m[3] ? +m[3] : 0 };
+  }
+  async function gotoRef(r) {
+    try { await load(r.b); } catch (e) { toast('불러오지 못했어요'); return; }
+    let i = r.v ? findVerse(r.b, r.c, r.v) : -1, miss = false;
+    if (i < 0) { const e = books[r.b].ch.find(x => x[0] === r.c); i = e ? e[1] : 0; miss = r.v > 0; }
+    closeSheet(); jumpTo(r.b, i);
+    if (miss) toast(r.v + '절이 없어 ' + r.c + '장 처음으로 갔어요');
+  }
+  function hl(el, text, re) {
+    if (!re) { el.textContent = text; return; }
+    text.split(re).forEach((p, n) => {
+      if (n % 2) { const m = document.createElement('mark'); m.textContent = p; el.appendChild(m); }
+      else if (p) el.appendChild(document.createTextNode(p));
+    });
+  }
+  function snippet(text, toks) {
+    if (text.length <= 130) return text;
+    const low = text.toLowerCase(); let at = -1;
+    for (const t of toks) { const n = low.indexOf(t); if (n >= 0 && (at < 0 || n < at)) at = n; }
+    const s = Math.max(0, Math.min(at < 0 ? 0 : at - 40, text.length - 130));
+    return (s > 0 ? '…' : '') + text.slice(s, s + 130) + (s + 130 < text.length ? '…' : '');
+  }
+  function drawSearch() {
+    shHead.innerHTML = '<label class="s-box">' + GLASS + '<input id="sq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="말씀·메모 검색  (예: 사랑, 요 3:16)" aria-label="검색어"></label><button class="icon-btn" id="shClose" type="button" aria-label="닫기">' + X + '</button>';
+    shBody.innerHTML = '<div class="s-chips" role="group" aria-label="범위"></div><div id="sRes" aria-live="polite"></div>';
+    const chips = $('.s-chips', shBody);
+    [['all', '전체'], ['OT', '구약'], ['NT', '신약']].forEach(([v, l]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.textContent = l;
+      b.setAttribute('aria-pressed', String(v === sScope));
+      b.addEventListener('click', () => {
+        sScope = v; chips.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        sLimit = 50; doSearch();
+      });
+      chips.appendChild(b);
+    });
+    const q = $('#sq'); q.value = sQ;
+    q.addEventListener('input', () => { sQ = q.value; sLimit = 50; clearTimeout(sT); sT = setTimeout(doSearch, 220); });
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(sT); doSearch(); q.blur(); } });
+    $('#shClose').addEventListener('click', closeSheet);
+    doSearch();
+  }
+  async function doSearch() {
+    const res = $('#sRes'); if (!res) return;
+    const seq = ++sSeq, q = sQ.trim();
+    res.innerHTML = '';
+    if (!q) {
+      const p = document.createElement('p'); p.className = 'empty';
+      p.innerHTML = '말씀이나 내 메모에서 찾아요.<br>책·장·절로도 갈 수 있어요. 예: 요 3:16, 시편 23';
+      res.appendChild(p); return;
+    }
+    const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp('(' + [...new Set(toks)].sort((a, b) => b.length - a.length).map(esc).join('|') + ')', 'gi');
+    const all = t => toks.every(k => t.toLowerCase().includes(k));
+    if (!allLoaded) {
+      const p = document.createElement('p'); p.className = 'empty'; p.id = 'sProg'; p.textContent = '성경 불러오는 중… 0/' + books.length;
+      res.appendChild(p);
+      try { await loadAllBooks(n => { if (seq === sSeq) { const e = $('#sProg'); if (e) e.textContent = '성경 불러오는 중… ' + n + '/' + books.length; } }); }
+      catch (e) { if (seq === sSeq) res.innerHTML = '<p class="empty">불러오지 못했어요.<br>잠시 뒤 다시 시도해 주세요.</p>'; return; }
+      if (seq !== sSeq || !$('#sRes')) return;
+      res.innerHTML = '';
+    }
+    const ref = parseRef(q);
+    const mem = Object.keys(memos).filter(k => all(memos[k].t)).sort((a, b) => (memos[b].u || 0) - (memos[a].u || 0));
+    const hits = [];
+    books.forEach((bk, b) => {
+      if (sScope !== 'all' && bk.t !== sScope) return;
+      const rows = bk.rows; if (!rows) return;
+      for (let i = 0; i < rows.length; i++) if (all(rows[i][2])) hits.push([b, i]);
+    });
+    const sum = document.createElement('p'); sum.className = 's-sum';
+    sum.textContent = '말씀 ' + hits.length + '개 · 메모 ' + mem.length + '개';
+    res.appendChild(sum);
+    const list = document.createElement('div'); list.className = 's-list'; res.appendChild(list);
+    if (ref) {
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'sv-go s-jump';
+      const r = document.createElement('div'); r.className = 'sv-ref'; r.textContent = '바로 가기';
+      const t = document.createElement('div'); t.className = 's-tx';
+      t.textContent = books[ref.b].name + ' ' + ref.c + '장' + (ref.v ? ' ' + ref.v + '절' : '');
+      go.append(r, t); go.addEventListener('click', () => gotoRef(ref)); list.appendChild(go);
+    }
+    const byEn = new Map(books.map((b, n) => [b.en, n]));
+    mem.slice(0, 30).forEach(k => {
+      const [en, ch, vl] = k.split(':'), b = byEn.get(en); if (b == null) return;
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'sv-go';
+      const r = document.createElement('div'); r.className = 'sv-ref'; r.textContent = '메모 · ' + books[b].name + ' ' + ch + ':' + vl + ' · ' + fmtDate(memos[k].u);
+      const t = document.createElement('div'); t.className = 'm-tx'; hl(t, snippet(memos[k].t, toks), re);
+      go.append(r, t);
+      go.addEventListener('click', () => {
+        const i = books[b].rows.findIndex(x => String(x[0]) === ch && x[1] === vl);
+        closeSheet(); if (i >= 0) jumpTo(b, i);
+      });
+      list.appendChild(go);
+    });
+    hits.slice(0, sLimit).forEach(([b, i]) => {
+      const row = books[b].rows[i];
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'sv-go';
+      go.style.setProperty('--h', hueOf(b).toFixed(0));
+      const r = document.createElement('div'); r.className = 'sv-ref'; r.textContent = books[b].name + ' ' + row[0] + ':' + row[1];
+      const t = document.createElement('div'); t.className = 's-tx'; hl(t, snippet(row[2], toks), re);
+      go.append(r, t);
+      go.addEventListener('click', () => { closeSheet(); jumpTo(b, i); });
+      list.appendChild(go);
+    });
+    if (hits.length > sLimit) {
+      const more = document.createElement('button'); more.type = 'button'; more.className = 's-more';
+      more.textContent = '더 보기 (' + (hits.length - sLimit) + ')';
+      more.addEventListener('click', () => { sLimit += 50; doSearch(); });
+      res.appendChild(more);
+    }
+    if (!hits.length && !mem.length && !ref) {
+      const p = document.createElement('p'); p.className = 'empty'; p.textContent = '찾는 결과가 없어요.'; res.appendChild(p);
+    }
+  }
+  if (window.visualViewport) {
+    const vv = window.visualViewport;
+    const fix = () => {
+      const on = sheetOn && sheetMode !== 'toc';
+      sheet.style.bottom = on ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px' : '';
+      sheet.style.maxHeight = on ? Math.floor(vv.height - 12) + 'px' : '';
+    };
+    vv.addEventListener('resize', fix); vv.addEventListener('scroll', fix);
   }
   $('#refBtn').addEventListener('click', openSheet);
   $('#tocBtn').addEventListener('click', openSheet);
+  $('#memoBtn').addEventListener('click', () => openSheet('memo'));
+  $('#searchBtn').addEventListener('click', () => openSheet('search'));
   scrim.addEventListener('click', closeSheet);
 
   /* ---------- start ---------- */
@@ -709,5 +1032,6 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
   start();
 })();
 </script>
+
 </body>
 </html>
