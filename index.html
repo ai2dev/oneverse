@@ -558,11 +558,11 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
       if (ps.scroll) return;
       return;
     }
-    if (ps.scroll) { ps.w.scrollTop = ps.s0 - (e.clientY - ps.y); return; }
     const d2 = e.clientY - ps.y;
     const now = performance.now(), dt = now - ps.lt;
     if (dt > 0) ps.v = 0.6 * ps.v + 0.4 * ((e.clientY - ps.ly) / dt);
     ps.ly = e.clientY; ps.lt = now;
+    if (ps.scroll) { ps.w.scrollTop = ps.s0 - d2; return; }
     const blocked = (d2 < 0 && !neighbor(cur, 1)) || (d2 > 0 && !neighbor(cur, -1));
     dy = blocked ? d2 * 0.25 : Math.max(-H, Math.min(H, d2));
     place(false);
@@ -570,7 +570,13 @@ svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-wid
   function endDrag(e) {
     if (!ps || e.pointerId !== ps.id) return;
     const p = ps; ps = null;
-    if (!p.moved || p.scroll) return;
+    if (!p.moved) return;
+    if (p.scroll) {
+      /* long verse: a slow drag scrolls, a quick flick changes verse from anywhere */
+      const fd = p.v < -0.8 ? 1 : p.v > 0.8 ? -1 : 0;
+      if (fd && neighbor(cur, fd) && performance.now() - p.lt < 80) go(fd);
+      return;
+    }
     const thr = Math.min(90, H * 0.14);
     const dir = (dy < -thr || p.v < -0.45) ? 1 : (dy > thr || p.v > 0.45) ? -1 : 0;
     if (dir && neighbor(cur, dir)) go(dir);
